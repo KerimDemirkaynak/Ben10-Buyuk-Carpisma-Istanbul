@@ -5,6 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ben 10 Büyük Çarpışma: İstanbul</title>
     
+    <!-- SEO ve Meta Etiketleri -->
+    <meta name="description" content="Ben 10 Büyük Çarpışma İstanbul - Yıllar sonra kurtarılan kayıp medya oyunu! Unity portu ile tarayıcı üzerinden hemen oyna veya indir.">
+    <meta name="keywords" content="Ben 10, Büyük Çarpışma İstanbul, Kayıp Medya, Lost Media, Oyun İndir, Unity Port, TRNRip, rolexonar, Ben Tennyson İstanbul">
+    <meta name="author" content="Kerim Demirkaynak">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Facebook, Discord, WhatsApp için önizleme) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kerimdemirkaynak.github.io/Ben10-Buyuk-Carpisma-Istanbul/">
+    <meta property="og:title" content="Ben 10 Büyük Çarpışma: İstanbul - Kayıp Medya">
+    <meta property="og:description" content="Yıllar sonra kurtarılan efsane Ben 10 Büyük Çarpışma İstanbul oyunu artık oynanabilir durumda! Hemen oyna veya indir.">
+    <meta property="og:image" content="https://static.wikia.nocookie.net/ben10/images/6/6a/Bigclash2.jpg/revision/latest">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Ben 10 Büyük Çarpışma: İstanbul - Kayıp Medya">
+    <meta property="twitter:description" content="Yıllar sonra kurtarılan efsane Ben 10 Büyük Çarpışma İstanbul oyunu artık oynanabilir durumda!">
+    <meta property="twitter:image" content="https://static.wikia.nocookie.net/ben10/images/6/6a/Bigclash2.jpg/revision/latest">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/en/3/30/Ben_Tennyson.png">
+    
     <!-- Türkçe Karakter Destekli Retro ve Sci-Fi Fontlar -->
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&family=Teko:wght@500;700&display=swap" rel="stylesheet">
 
@@ -16,51 +38,47 @@
         }
 
         /* ==========================================
-           HAFİF CRT & DPI EFFECTS (Güncellendi)
+           280P & HAFİF CRT ETKİSİ (Altın Oran)
            ========================================== */
         
-        /* Sadece metinlere hafif Chromatic Aberration (Renk Sapması) */
         p, h1, h2, h3, span, a, div {
-            text-shadow: 0.5px 0 0.5px rgba(255, 0, 0, 0.4), -0.5px 0 0.5px rgba(0, 255, 255, 0.4);
+            -webkit-font-smoothing: none;
+            -moz-osx-font-smoothing: grayscale;
+            text-shadow: 0.6px 0px 0.6px rgba(255, 0, 0, 0.6), -0.6px 0px 0.6px rgba(0, 255, 255, 0.6);
         }
 
-        /* Nav-logo için gölgeyi eziyordu, onu koruyup hafif sapma ekleyelim */
         .nav-logo {
-            text-shadow: 2px 2px 0 #000, 1px 0 1px rgba(255, 0, 0, 0.5), -1px 0 1px rgba(0, 255, 255, 0.5);
+            text-shadow: 2px 2px 0 #000, 1px 0 1px rgba(255, 0, 0, 0.7), -1px 0 1px rgba(0, 255, 255, 0.7);
         }
         .nav-logo span {
-            text-shadow: 1px 1px 0 #fff, 0.5px 0 0.5px rgba(255, 0, 0, 0.5), -0.5px 0 0.5px rgba(0, 255, 255, 0.5);
+            text-shadow: 1px 1px 0 #fff, 0.6px 0 0.6px rgba(255, 0, 0, 0.6), -0.6px 0 0.6px rgba(0, 255, 255, 0.6);
         }
 
-        /* Metinlere ve spesifik öğelere DPI Bulanıklığı */
-        .marquee-bar span, .info-box p, .info-box h3, .holo-btn span {
-            filter: blur(0.3px);
-        }
-
-        /* Görsellere Düşük PPI / Pixelated Etkisi ve DPI Bulanıklığı */
-        img, .video-thumb img {
-            image-rendering: pixelated;
-            filter: blur(0.4px);
-        }
-
+        /* 280p için ideal bulanıklık ve kontrast */
         body {
             background-color: #050505;
             background-image: radial-gradient(circle at center, #0a1f0a 0%, #000 100%);
             font-family: 'Exo 2', sans-serif;
             color: #fff;
             display: flex;
+            flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             padding: 20px;
             overflow-x: hidden;
+            filter: blur(0.6px) contrast(1.1) saturate(1.08);
         }
 
-        /* Dil Gizleme Mantığı */
+        img, .video-thumb img, .stage-bg, .center-character {
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            filter: blur(0.6px) contrast(1.15);
+        }
+
         body.lang-tr .en { display: none !important; }
         body.lang-en .tr { display: none !important; }
 
-        /* Ana Konteyner */
         .game-creator-wrapper {
             width: 100%;
             max-width: 1100px;
@@ -68,7 +86,6 @@
             position: relative;
         }
 
-        /* Üst Yeşil Bar (Navigasyon) */
         .green-nav {
             background: linear-gradient(to bottom, #119911 0%, #1ecc1e 30%, #0fa80f 100%);
             border-top: 4px solid #00ff00;
@@ -119,18 +136,18 @@
             color: #000;
         }
 
-        /* Ortadaki Omnitrix - Dil Değiştirici */
+        /* Ortadaki Omnitrix */
         .omnitrix-center {
             position: absolute;
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            width: 130px;
-            height: 130px;
+            width: 90px;
+            height: 90px;
             background: #111;
             border-radius: 50%;
-            border: 8px solid #333;
-            box-shadow: 0 0 20px #000, inset 0 0 15px #00ff00;
+            border: 6px solid #333;
+            box-shadow: 0 0 15px #000, inset 0 0 10px #00ff00;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -151,12 +168,23 @@
             cursor: pointer;
             transition: 0.3s;
             text-shadow: 1px 1px 0 #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-        .omni-btn.tr-btn { border-bottom: 2px solid #333; }
+
+        /* TR ve EN Hizalama Düzeltmesi */
+        .omni-btn.tr-btn { 
+            border-bottom: 2px solid #333; 
+            padding-top: 8px; /* TR yazısını kavisli üst kısımdan kurtarıp merkeze iter */
+        }
+        .omni-btn.en-btn { 
+            padding-bottom: 8px; /* EN yazısını kavisli alt kısımdan kurtarıp merkeze iter */
+        }
+
         .omni-btn.tr-btn:hover, .omni-btn.tr-btn.active { background: rgba(0, 183, 235, 0.6); color: #fff; }
         .omni-btn.en-btn:hover, .omni-btn.en-btn.active { background: rgba(102, 255, 0, 0.6); color: #000; text-shadow: none; }
 
-        /* Metalik Gövde */
         .metallic-body {
             background: linear-gradient(to bottom, #f2f2f2 0%, #cccccc 100%);
             border: 6px solid #119911;
@@ -166,7 +194,6 @@
             box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
         }
 
-        /* Kayan Yazı / Bilgi Barı */
         .marquee-bar {
             background: #fff;
             border: 3px solid #999;
@@ -181,7 +208,6 @@
             text-transform: uppercase;
         }
 
-        /* İç Ekran Düzeni */
         .screen-layout {
             display: flex;
             background: #111;
@@ -192,7 +218,6 @@
             box-shadow: inset 0 0 30px #000;
         }
 
-        /* Sol Menü (Videolar) */
         .sidebar {
             width: 250px;
             background: #f0f0f0;
@@ -270,7 +295,6 @@
         }
         .more-btn:active { transform: translateY(4px); box-shadow: none; }
 
-        /* Ana Sahne (Hologramlar) */
         .main-stage {
             flex: 1;
             position: relative;
@@ -282,7 +306,6 @@
             display: flex;
         }
 
-        /* Arka Plan Haritası */
         .stage-bg {
             position: absolute;
             top: 50%; left: 50%;
@@ -295,7 +318,6 @@
             mask-image: radial-gradient(circle, black 30%, transparent 70%);
         }
 
-        /* Ortadaki Karakter Resmi (Ben) */
         .center-character {
             position: absolute;
             bottom: -10px;
@@ -307,7 +329,6 @@
             filter: drop-shadow(0 0 15px rgba(0,0,0,0.8));
         }
 
-        /* Hologram Butonlar (Mavi - Yeşil) */
         .holo-btn {
             flex: 1;
             display: flex;
@@ -318,14 +339,12 @@
             font-size: 80px;
             line-height: 0.9;
             color: #fff;
-            /* Ana beyaz parlamayı tutup hafif CRT sapması ekliyoruz */
             text-shadow: 0 0 20px rgba(255,255,255,0.8), 1px 0 1px rgba(255,0,0,0.5), -1px 0 1px rgba(0,255,255,0.5);
             z-index: 5;
             transition: 0.3s;
             position: relative;
         }
 
-        /* Sol Taraf (Mavi) */
         .holo-blue {
             background: linear-gradient(135deg, rgba(0, 183, 235, 0.1) 0%, rgba(0, 183, 235, 0.7) 100%);
             clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
@@ -334,7 +353,6 @@
         }
         .holo-blue:hover { background: linear-gradient(135deg, rgba(0, 183, 235, 0.3) 0%, rgba(0, 183, 235, 0.9) 100%); }
 
-        /* Sağ Taraf (Yeşil) */
         .holo-green {
             background: linear-gradient(225deg, rgba(102, 255, 0, 0.1) 0%, rgba(102, 255, 0, 0.7) 100%);
             clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
@@ -344,7 +362,6 @@
         }
         .holo-green:hover { background: linear-gradient(225deg, rgba(102, 255, 0, 0.3) 0%, rgba(102, 255, 0, 0.9) 100%); }
 
-        /* Hikaye / Açıklama Kutuları */
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -372,12 +389,19 @@
         }
         .info-box a { color: #00b7eb; }
 
-        /* ==========================================
-           MOBİL UYUMLULUK (RESPONSIVE DESIGN)
-           ========================================== */
+        .site-footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-bottom: 10px;
+            font-size: 12px;
+            color: #555;
+            text-shadow: none;
+            width: 100%;
+        }
+
         @media (max-width: 900px) {
             .green-nav { flex-direction: column; gap: 15px; padding-top: 20px; }
-            .omnitrix-center { position: relative; left: 0; top: 0; transform: none; width: 100px; height: 100px; margin-bottom: 10px; }
+            .omnitrix-center { position: relative; left: 0; top: 0; transform: none; width: 80px; height: 80px; margin-bottom: 10px; }
             .nav-links { flex-wrap: wrap; justify-content: center; }
             
             .screen-layout { flex-direction: column; height: auto; }
@@ -385,20 +409,19 @@
             .video-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 15px; }
             .video-thumb { flex: 0 0 200px; }
             
-            /* Boşluğu Yaratan min-height Değeri Kaldırıldı */
             .main-stage { 
                 flex-direction: column; 
                 height: auto; 
                 padding: 20px; 
-                gap: 15px; /* Butonlar arasına eşit boşluk eklendi */
+                gap: 15px; 
             }
-            .center-character { height: 60%; bottom: 20px; display: none; /* Boşluk yapmasın diye mobilde gizleyebiliriz veya bırakabiliriz, flex düzeltti */}
+            .center-character { height: 60%; bottom: 20px; display: none; }
             
             .holo-btn { 
                 flex: none; 
                 height: 80px; 
                 clip-path: none !important; 
-                margin: 0 !important; /* Margin sıfırlanıp gap'e devredildi */
+                margin: 0 !important; 
                 padding: 0 !important; 
                 border-radius: 15px; 
                 font-size: 36px; 
@@ -531,10 +554,23 @@
             </div>
 
         </div>
+        
+        <!-- Yılı Otomatik Çeken Footer -->
+        <footer class="site-footer">
+            <span class="tr">&copy; <span id="year-tr"></span> BÜYÜK ÇARPIŞMA İSTANBUL. Tüm Hakları Saklıdır.</span>
+            <span class="en">&copy; <span id="year-en"></span> GREAT COLLISIONS ISTANBUL. All Rights Reserved.</span>
+        </footer>
+
     </div>
 
-    <!-- Dil Değiştirme Scripti -->
+    <!-- Scriptler -->
     <script>
+        // Yılı otomatik yazdırma
+        const currentYear = new Date().getFullYear();
+        document.getElementById('year-tr').textContent = currentYear;
+        document.getElementById('year-en').textContent = currentYear;
+
+        // Dil Değiştirme Fonksiyonu
         function setLanguage(lang) {
             document.body.className = 'lang-' + lang;
             document.documentElement.lang = lang;
