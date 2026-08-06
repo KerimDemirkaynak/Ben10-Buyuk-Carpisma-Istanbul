@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!74 &7400000
+AnimationClip:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 0}
+  m_Name: walk
+  m_Compressed: 0
+  m_RotationCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -0.38323325, y: 0.38323247, z: 0.59424937, w: 0.59424984}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      - time: 5.3333335
+        value: {x: -0.38323325, y: 0.38323247, z: 0.59424937, w: 0.59424984}
+        inSlope: {x: 0, y: 0, z: 0, w: 0}
+        outSlope: {x: 0, y: 0, z: 0, w: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Bip01
+  m_CompressedRotationCurves: []
+  m_PositionCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: -0, y: 1.0567667, z: 1.5890769E-10}
+        inSlope: {x: -0, y: 0.090420626, z: 1.0339757E-24}
+        outSlope: {x: -0, y: 0.090420626, z: 1.0339757E-24}
+        tangentMode: 0
+      - time: 1.6666666
+        value: {x: -0, y: 1.1552969, z: 1.5890769E-10}
+        inSlope: {x: -0, y: -0.1030041, z: 4.431329E-25}
+        outSlope: {x: -0, y: -0.10299119, z: 1.033973E-24}
+        tangentMode: 0
+      - time: 2.9333334
+        value: {x: -0, y: 1.0744867, z: 1.5890769E-10}
+        inSlope: {x: -0, y: 0.11199927, z: 4.431329E-25}
+        outSlope: {x: -0, y: 0.112002105, z: 1.0339768E-24}
+        tangentMode: 0
+      - time: 4.1666665
+        value: {x: -0, y: 1.2026708, z: 1.5890769E-10}
+        inSlope: {x: -0, y: -0.05100821, z: 4.431329E-25}
+        outSlope: {x: -0, y: -0.051016383, z: 1.0339768E-24}
+        tangentMode: 0
+      - time: 5.3333335
+        value: {x: -0, y: 1.0567667, z: 1.5890769E-10}
+        inSlope: {x: -0, y: -0.11548057, z: 4.431329E-25}
+        outSlope: {x: -0, y: -0.11548057, z: 4.431329E-25}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Bip01
+  m_ScaleCurves:
+  - curve:
+      serializedVersion: 2
+      m_Curve:
+      - time: 0
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      - time: 5.3333335
+        value: {x: 1, y: 1, z: 1}
+        inSlope: {x: 0, y: 0, z: 0}
+        outSlope: {x: 0, y: 0, z: 0}
+        tangentMode: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+    path: Bip01
+  m_FloatCurves: []
+  m_SampleRate: 30
+  m_WrapMode: 0
+  m_Bounds:
+    m_Center: {x: 0.004263401, y: 1.0969112, z: 2.6464462E-05}
+    m_Extent: {x: 0.82905215, y: 0.89624584, z: 0.46198142}
+  m_EditorCurves: []
+  m_EulerEditorCurves: []
+  m_Events: []

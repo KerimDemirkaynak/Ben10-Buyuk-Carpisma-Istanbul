@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 3eee4bcfe221fd84485659d4a6330e95
+timeCreated: 1784924986
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 2
+  name:
+  fontSize: 16
+  fontColor: {r: 0, g: 0, b: 0, a: 0}
+  forceTextureCase: -2
+  renderMode: 0
+  style: 0
+  includeFontData: 1
+  use2xBehaviour: 0
+  fontNames:
+  - Lubalin Graph ITC Turner Bold
+  - LubalinGraphITCTurner-Bold
+  - Arial
+  customCharacters:
