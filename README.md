@@ -56,7 +56,7 @@ Proje kaynak kodları (`/Assets/Scripts/Assembly-CSharp`) şu sistemleri barınd
 
 ## 🚀 Kurulum ve Çalıştırma (Unity Projesi)
 Oyunu modlamak, kodları incelemek veya projeyi derlemek için:
-1. Bu depoyu bilgisayarınıza klonlayın veya ZIP olarak indirin.
+1. ZIP dosyasını indirin: [Tam Proje ZIP](https://github.com/KerimDemirkaynak/Ben10-Buyuk-Carpisma-Istanbul/releases/download/v1.0.0/Ben10_Tam_Proje.zip)
 2. **Unity Hub** uygulamasını açın.
 3. `Add` (Ekle) butonuna tıklayarak çıkardığınız projenin ana klasörünü seçin.
 4. **Unity 2022.3.2f1** sürümü ile projeyi başlatın.
@@ -65,7 +65,7 @@ Oyunu modlamak, kodları incelemek veya projeyi derlemek için:
 
 ## 📥 İndirme Bağlantıları (Oynanabilir Sürüm)
 Unity ile uğraşmadan direkt oynamak isteyenler için ölü sunucu doğrulaması kırılmış hazır sürümler:
-* 📦 **GitHub Releases:** [v1.0.0 Tam Proje ZIP İndir](https://github.com/KerimDemirkaynak/Ben10-Buyuk-Carpisma-Istanbul/releases/download/v1.0.0/Ben10_Tam_Proje.zip)
+* 📦 **GitHub Releases:** [v1.0.0 Oynanabilir Sürüm ZIP İndir](https://github.com/KerimDemirkaynak/Ben10-Buyuk-Carpisma-Istanbul/releases/download/v1.0.0/Ben10_Oynanabilir_Oyun.zip)
 * ☁️ **Google Drive (Alternatif):** [Buradan İndir](https://drive.google.com/file/d/1e2cQtsZDvRdloZTwkxpCBolUKCr1YUEV/view?usp=sharing)
 * 🏛️ **Internet Archive:** [Arşiv Bağlantısı](https://archive.org/download/ben-10-ua-buyuk-carpisma-istanbul_202607/Ben10%20UA%20B%C3%BCy%C3%BCk%20%C3%87arp%C4%B1%C5%9Fma%20Istanbul.zip)
 
