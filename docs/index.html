@@ -15,6 +15,34 @@
             box-sizing: border-box;
         }
 
+        /* ==========================================
+           HAFİF CRT & DPI EFFECTS (Güncellendi)
+           ========================================== */
+        
+        /* Sadece metinlere hafif Chromatic Aberration (Renk Sapması) */
+        p, h1, h2, h3, span, a, div {
+            text-shadow: 0.5px 0 0.5px rgba(255, 0, 0, 0.4), -0.5px 0 0.5px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Nav-logo için gölgeyi eziyordu, onu koruyup hafif sapma ekleyelim */
+        .nav-logo {
+            text-shadow: 2px 2px 0 #000, 1px 0 1px rgba(255, 0, 0, 0.5), -1px 0 1px rgba(0, 255, 255, 0.5);
+        }
+        .nav-logo span {
+            text-shadow: 1px 1px 0 #fff, 0.5px 0 0.5px rgba(255, 0, 0, 0.5), -0.5px 0 0.5px rgba(0, 255, 255, 0.5);
+        }
+
+        /* Metinlere ve spesifik öğelere DPI Bulanıklığı */
+        .marquee-bar span, .info-box p, .info-box h3, .holo-btn span {
+            filter: blur(0.3px);
+        }
+
+        /* Görsellere Düşük PPI / Pixelated Etkisi ve DPI Bulanıklığı */
+        img, .video-thumb img {
+            image-rendering: pixelated;
+            filter: blur(0.4px);
+        }
+
         body {
             background-color: #050505;
             background-image: radial-gradient(circle at center, #0a1f0a 0%, #000 100%);
@@ -60,13 +88,16 @@
             font-weight: 900;
             font-size: 24px;
             color: #fff;
-            text-shadow: 2px 2px 0 #000;
             font-style: italic;
             display: flex;
             flex-direction: column;
-            line-height: 1;
+            line-height: 1.1;
         }
-        .nav-logo span { color: #000; text-shadow: 1px 1px 0 #fff; font-size: 14px; }
+        .nav-logo span { 
+            color: #000; 
+            font-size: 14px; 
+            margin-top: 6px; 
+        }
 
         .nav-links {
             display: flex;
@@ -88,7 +119,7 @@
             color: #000;
         }
 
-        /* Ortadaki Omnitrix - Dil Değiştirici (PLAY/BUILD Butonu Mantığında) */
+        /* Ortadaki Omnitrix - Dil Değiştirici */
         .omnitrix-center {
             position: absolute;
             left: 50%;
@@ -251,15 +282,17 @@
             display: flex;
         }
 
-        /* Arka Plan Haritası (Gölgeli Logo) */
+        /* Arka Plan Haritası */
         .stage-bg {
             position: absolute;
             top: 50%; left: 50%;
             transform: translate(-50%, -50%);
             width: 80%;
-            opacity: 0.15;
+            opacity: 0.25;
             filter: grayscale(100%);
             z-index: 1;
+            -webkit-mask-image: radial-gradient(circle, black 30%, transparent 70%);
+            mask-image: radial-gradient(circle, black 30%, transparent 70%);
         }
 
         /* Ortadaki Karakter Resmi (Ben) */
@@ -285,7 +318,8 @@
             font-size: 80px;
             line-height: 0.9;
             color: #fff;
-            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+            /* Ana beyaz parlamayı tutup hafif CRT sapması ekliyoruz */
+            text-shadow: 0 0 20px rgba(255,255,255,0.8), 1px 0 1px rgba(255,0,0,0.5), -1px 0 1px rgba(0,255,255,0.5);
             z-index: 5;
             transition: 0.3s;
             position: relative;
@@ -351,11 +385,25 @@
             .video-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 15px; }
             .video-thumb { flex: 0 0 200px; }
             
-            .main-stage { flex-direction: column; height: 600px; padding: 20px; }
-            .center-character { height: 60%; bottom: 20px; }
+            /* Boşluğu Yaratan min-height Değeri Kaldırıldı */
+            .main-stage { 
+                flex-direction: column; 
+                height: auto; 
+                padding: 20px; 
+                gap: 15px; /* Butonlar arasına eşit boşluk eklendi */
+            }
+            .center-character { height: 60%; bottom: 20px; display: none; /* Boşluk yapmasın diye mobilde gizleyebiliriz veya bırakabiliriz, flex düzeltti */}
             
-            /* Mobilde Hologramları Normal Kutulara Çevir (Dokunmatik için daha iyi) */
-            .holo-btn { flex: none; height: 150px; clip-path: none !important; margin: 10px 0 !important; padding: 0 !important; border-radius: 15px; font-size: 60px; border: 2px solid rgba(255,255,255,0.3); }
+            .holo-btn { 
+                flex: none; 
+                height: 80px; 
+                clip-path: none !important; 
+                margin: 0 !important; /* Margin sıfırlanıp gap'e devredildi */
+                padding: 0 !important; 
+                border-radius: 15px; 
+                font-size: 36px; 
+                border: 2px solid rgba(255,255,255,0.3); 
+            }
             .holo-blue, .holo-green { background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
             .holo-blue { border-color: #00b7eb; color: #00b7eb; }
             .holo-green { border-color: #66ff00; color: #66ff00; }
@@ -438,8 +486,6 @@
                     
                     <img src="https://static.wikia.nocookie.net/ben10/images/6/6a/Bigclash2.jpg/revision/latest" alt="Background Logo" class="stage-bg">
                     
-                    <!-- Orijinal tasarımda ortada Ben Tennyson duruyordu, arkaplanı şeffaf rastgele bir Ben resmi eklenebilir. 
-                         Tasarım bozulmasın diye buraya bir placeholder bıraktım, oyunun içinden bir PNG ile değiştirebilirsin. -->
                     <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Ben_Tennyson.png" alt="Ben Tennyson" class="center-character" onerror="this.style.display='none'">
 
                     <!-- OYNA / İNDİR Butonu -->
