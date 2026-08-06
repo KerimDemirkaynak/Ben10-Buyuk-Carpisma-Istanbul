@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ben 10 Büyük Çarpışma: İstanbul</title>
+    
+    <!-- Türkçe Karakter Destekli Retro ve Sci-Fi Fontlar -->
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            background-image: radial-gradient(circle at center, #0a1f0a 0%, #000 100%);
+            font-family: 'Exo 2', sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Dil Gizleme Mantığı */
+        body.lang-tr .en { display: none !important; }
+        body.lang-en .tr { display: none !important; }
+
+        /* Ana Konteyner */
+        .game-creator-wrapper {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Üst Yeşil Bar (Navigasyon) */
+        .green-nav {
+            background: linear-gradient(to bottom, #119911 0%, #1ecc1e 30%, #0fa80f 100%);
+            border-top: 4px solid #00ff00;
+            border-bottom: 4px solid #005500;
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 20px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            z-index: 10;
+        }
+
+        .nav-logo {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 900;
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 2px 2px 0 #000;
+            font-style: italic;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+        .nav-logo span { color: #000; text-shadow: 1px 1px 0 #fff; font-size: 14px; }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            background: #000;
+            padding: 5px 15px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            background: #00ff00;
+            color: #000;
+        }
+
+        /* Ortadaki Omnitrix - Dil Değiştirici (PLAY/BUILD Butonu Mantığında) */
+        .omnitrix-center {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 130px;
+            background: #111;
+            border-radius: 50%;
+            border: 8px solid #333;
+            box-shadow: 0 0 20px #000, inset 0 0 15px #00ff00;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 15;
+            overflow: hidden;
+        }
+        
+        .omni-btn {
+            width: 100%;
+            height: 50%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 900;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-shadow: 1px 1px 0 #000;
+        }
+        .omni-btn.tr-btn { border-bottom: 2px solid #333; }
+        .omni-btn.tr-btn:hover, .omni-btn.tr-btn.active { background: rgba(0, 183, 235, 0.6); color: #fff; }
+        .omni-btn.en-btn:hover, .omni-btn.en-btn.active { background: rgba(102, 255, 0, 0.6); color: #000; text-shadow: none; }
+
+        /* Metalik Gövde */
+        .metallic-body {
+            background: linear-gradient(to bottom, #f2f2f2 0%, #cccccc 100%);
+            border: 6px solid #119911;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            padding: 20px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        /* Kayan Yazı / Bilgi Barı */
+        .marquee-bar {
+            background: #fff;
+            border: 3px solid #999;
+            border-radius: 20px;
+            text-align: center;
+            padding: 8px;
+            color: #333;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+        }
+
+        /* İç Ekran Düzeni */
+        .screen-layout {
+            display: flex;
+            background: #111;
+            border: 5px solid #444;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 550px;
+            box-shadow: inset 0 0 30px #000;
+        }
+
+        /* Sol Menü (Videolar) */
+        .sidebar {
+            width: 250px;
+            background: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            border-right: 4px solid #333;
+        }
+
+        .tab-dark {
+            background: #222;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 14px;
+        }
+        .tab-blue {
+            background: #0099cc;
+            color: #fff;
+            padding: 10px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 14px;
+            border-bottom: 2px solid #005580;
+        }
+
+        .video-list {
+            padding: 10px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .video-thumb {
+            display: block;
+            border: 2px solid #999;
+            background: #000;
+            position: relative;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .video-thumb img {
+            width: 100%;
+            display: block;
+            opacity: 0.85;
+        }
+        .video-thumb:hover { border-color: #0099cc; }
+        .video-thumb:hover img { opacity: 1; }
+        
+        .video-title {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: rgba(0,0,0,0.8);
+            color: #00b7eb;
+            font-size: 11px;
+            padding: 5px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .more-btn {
+            background: #0099cc;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-weight: 900;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            margin: 10px;
+            border-radius: 5px;
+            box-shadow: 0 4px 0 #005580;
+        }
+        .more-btn:active { transform: translateY(4px); box-shadow: none; }
+
+        /* Ana Sahne (Hologramlar) */
+        .main-stage {
+            flex: 1;
+            position: relative;
+            background: #0a1f0a;
+            background-image: 
+                linear-gradient(rgba(102, 255, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(102, 255, 0, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            display: flex;
+        }
+
+        /* Arka Plan Haritası (Gölgeli Logo) */
+        .stage-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            opacity: 0.15;
+            filter: grayscale(100%);
+            z-index: 1;
+        }
+
+        /* Ortadaki Karakter Resmi (Ben) */
+        .center-character {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            height: 90%;
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(0 0 15px rgba(0,0,0,0.8));
+        }
+
+        /* Hologram Butonlar (Mavi - Yeşil) */
+        .holo-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-family: 'Teko', sans-serif;
+            font-size: 80px;
+            line-height: 0.9;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+            z-index: 5;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        /* Sol Taraf (Mavi) */
+        .holo-blue {
+            background: linear-gradient(135deg, rgba(0, 183, 235, 0.1) 0%, rgba(0, 183, 235, 0.7) 100%);
+            clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
+            padding-right: 15%;
+            text-align: center;
+        }
+        .holo-blue:hover { background: linear-gradient(135deg, rgba(0, 183, 235, 0.3) 0%, rgba(0, 183, 235, 0.9) 100%); }
+
+        /* Sağ Taraf (Yeşil) */
+        .holo-green {
+            background: linear-gradient(225deg, rgba(102, 255, 0, 0.1) 0%, rgba(102, 255, 0, 0.7) 100%);
+            clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+            margin-left: -15%;
+            padding-left: 15%;
+            text-align: center;
+        }
+        .holo-green:hover { background: linear-gradient(225deg, rgba(102, 255, 0, 0.3) 0%, rgba(102, 255, 0, 0.9) 100%); }
+
+        /* Hikaye / Açıklama Kutuları */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .info-box {
+            background: #222;
+            border: 3px solid #555;
+            border-radius: 10px;
+            padding: 15px;
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+            border-left: 5px solid #00ff00;
+        }
+        .info-box h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #444;
+            padding-bottom: 5px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+        .info-box a { color: #00b7eb; }
+
+        /* ==========================================
+           MOBİL UYUMLULUK (RESPONSIVE DESIGN)
+           ========================================== */
+        @media (max-width: 900px) {
+            .green-nav { flex-direction: column; gap: 15px; padding-top: 20px; }
+            .omnitrix-center { position: relative; left: 0; top: 0; transform: none; width: 100px; height: 100px; margin-bottom: 10px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            
+            .screen-layout { flex-direction: column; height: auto; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 4px solid #333; }
+            .video-list { flex-direction: row; overflow-x: auto; overflow-y: hidden; padding-bottom: 15px; }
+            .video-thumb { flex: 0 0 200px; }
+            
+            .main-stage { flex-direction: column; height: 600px; padding: 20px; }
+            .center-character { height: 60%; bottom: 20px; }
+            
+            /* Mobilde Hologramları Normal Kutulara Çevir (Dokunmatik için daha iyi) */
+            .holo-btn { flex: none; height: 150px; clip-path: none !important; margin: 10px 0 !important; padding: 0 !important; border-radius: 15px; font-size: 60px; border: 2px solid rgba(255,255,255,0.3); }
+            .holo-blue, .holo-green { background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+            .holo-blue { border-color: #00b7eb; color: #00b7eb; }
+            .holo-green { border-color: #66ff00; color: #66ff00; }
+            
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="lang-tr">
+
+    <div class="game-creator-wrapper">
+        
+        <!-- Yeşil Navigasyon Barı -->
+        <div class="green-nav">
+            <div class="nav-logo">
+                BÜYÜK ÇARPIŞMA
+                <span class="tr">İSTANBUL - KAYIP MEDYA</span>
+                <span class="en">ISTANBUL - LOST MEDIA</span>
+            </div>
+            
+            <!-- Merkezdeki Omnitrix (Dil Seçimi) -->
+            <div class="omnitrix-center">
+                <button class="omni-btn tr-btn active" id="btn-tr" onclick="setLanguage('tr')">TR</button>
+                <button class="omni-btn en-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+            </div>
+
+            <div class="nav-links">
+                <a href="#info"><span class="tr">HİKAYE</span><span class="en">STORY</span></a>
+                <a href="https://kayipmedyawiki.fandom.com/tr/wiki/Ben_10_Ultimate_Alien:_B%C3%BCy%C3%BCk_%C3%87arp%C4%B1%C5%9Fma_%C4%B0stanbul_(Bulundu)" target="_blank">WIKI</a>
+                <a href="https://github.com/KerimDemirkaynak/Ben10-Buyuk-Carpisma-Istanbul" target="_blank">GITHUB</a>
+            </div>
+        </div>
+
+        <!-- Ana Gövde -->
+        <div class="metallic-body">
+            
+            <!-- Kayan Yazı Kutusu -->
+            <div class="marquee-bar">
+                <span class="tr">BEN 10 BÜYÜK ÇARPIŞMA İSTANBUL - YILLAR SONRA KURTARILDI VE OYNANABİLİR! (UNITY PORT)</span>
+                <span class="en">BEN 10 GREAT COLLISIONS ISTANBUL - RECOVERED AND PLAYABLE AFTER YEARS! (UNITY PORT)</span>
+            </div>
+
+            <!-- İç Siyah Ekran -->
+            <div class="screen-layout">
+                
+                <!-- Sol Menü -->
+                <div class="sidebar">
+                    <div class="tab-dark">
+                        <span class="tr">MEDYA ARŞİVİ</span>
+                        <span class="en">MEDIA ARCHIVE</span>
+                    </div>
+                    <div class="tab-blue">
+                        <span class="tr">VİDEOLAR</span>
+                        <span class="en">VIDEOS</span>
+                    </div>
+                    
+                    <div class="video-list">
+                        <a href="https://youtu.be/hAE5i7VZ5Uk" target="_blank" class="video-thumb">
+                            <img src="https://img.youtube.com/vi/hAE5i7VZ5Uk/hqdefault.jpg" alt="Video 1">
+                            <div class="video-title"><span class="tr">FRAGMAN (MÜZİKLİ)</span><span class="en">TRAILER (MUSIC)</span></div>
+                        </a>
+                        <a href="https://youtu.be/dDruSBhZOHg" target="_blank" class="video-thumb">
+                            <img src="https://img.youtube.com/vi/dDruSBhZOHg/hqdefault.jpg" alt="Video 2">
+                            <div class="video-title"><span class="tr">FRAGMAN (SESLİ)</span><span class="en">TRAILER (VOICED)</span></div>
+                        </a>
+                        <a href="https://youtu.be/Q08R532PQLM" target="_blank" class="video-thumb">
+                            <img src="https://img.youtube.com/vi/Q08R532PQLM/hqdefault.jpg" alt="Video 3">
+                            <div class="video-title"><span class="tr">OYNANIŞ VİDEOSU</span><span class="en">GAMEPLAY FOOTAGE</span></div>
+                        </a>
+                    </div>
+
+                    <a href="#info" class="more-btn">
+                        <span class="tr">DAHA FAZLA BİLGİ</span>
+                        <span class="en">MORE INFO</span>
+                    </a>
+                </div>
+
+                <!-- Sağ Hologram Sahnesi -->
+                <div class="main-stage">
+                    
+                    <img src="https://static.wikia.nocookie.net/ben10/images/6/6a/Bigclash2.jpg/revision/latest" alt="Background Logo" class="stage-bg">
+                    
+                    <!-- Orijinal tasarımda ortada Ben Tennyson duruyordu, arkaplanı şeffaf rastgele bir Ben resmi eklenebilir. 
+                         Tasarım bozulmasın diye buraya bir placeholder bıraktım, oyunun içinden bir PNG ile değiştirebilirsin. -->
+                    <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Ben_Tennyson.png" alt="Ben Tennyson" class="center-character" onerror="this.style.display='none'">
+
+                    <!-- OYNA / İNDİR Butonu -->
+                    <a href="https://github.com/KerimDemirkaynak/Ben10-Buyuk-Carpisma-Istanbul/releases/download/v1.0.0/Ben10_Oynanabilir_Oyun.zip" class="holo-btn holo-blue">
+                        <span class="tr">OYUNU<br>İNDİR!</span>
+                        <span class="en">PLAY<br>NOW!</span>
+                    </a>
+                    
+                    <!-- KAYNAK KODU Butonu -->
+                    <a href="https://github.com/KerimDemirkaynak/Ben10-Buyuk-Carpisma-Istanbul" target="_blank" class="holo-btn holo-green">
+                        <span class="tr">KAYNAK<br>KODU!</span>
+                        <span class="en">BUILD<br>NOW!</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Alt Bilgi Kutuları -->
+            <div id="info" class="info-grid">
+                <div class="info-box">
+                    <h3 class="tr">📖 HİKAYE VE ATMOSFER</h3>
+                    <h3 class="en">📖 STORY & ATMOSPHERE</h3>
+                    <p class="tr">
+                        Ben Tennyson bu kez maceraya New York veya Bellwood'da değil, doğrudan <strong>İstanbul sokaklarında</strong> atılıyor! Amacı, İstanbul'u istila eden robotlara karşı savaşmak. "Cafer Emlak" ve "Hacı Dayı Kebap İskender" gibi yerel dükkanların bulunduğu sokaklarda, yol kenarına park etmiş <strong>Beyaz Şahin'lerin</strong> gölgesinde şehri kurtarmaya çalışıyor.
+                    </p>
+                    <p class="en">
+                        This time, Ben Tennyson embarks on an adventure not in New York or Bellwood, but directly in the <strong>streets of Istanbul!</strong> His goal is to fight the robots invading the city. He fights among local Turkish shops like "Cafer Emlak" and right under the shadow of parked iconic <strong>Beyaz Şahin</strong> cars.
+                    </p>
+                </div>
+                
+                <div class="info-box" style="border-left-color: #00b7eb;">
+                    <h3 class="tr">🏆 KAYIP MEDYA NASIL BULUNDU?</h3>
+                    <h3 class="en">🏆 HOW WAS THE LOST MEDIA RECOVERED?</h3>
+                    <p class="tr">
+                        Orijinal oyun, eski sunuculara bağlanarak e-posta/şifre doğrulaması istiyordu. Sunucular kapanınca kilitlendi ve ulaşılamaz hale geldi. <br><br>
+                        Dosyalar son anda eski bir diskten <strong>rolexonar</strong> tarafından kurtarıldı. <code>AcilisKontrol</code> scripti üzerindeki ölü sunucu doğrulaması <strong>TRNRip</strong>, <strong>Unique_Run2165</strong> ve <strong>r/lostmediatr</strong> topluluğu tarafından kırılarak tüm karakterlerle birlikte oyun yeniden oynanabilir hale getirildi!
+                    </p>
+                    <p class="en">
+                        The original game required email/password verification via old servers. When the servers shut down, the game became completely locked. <br><br>
+                        Files were saved from a dying disk by <strong>rolexonar</strong>. The dead server authentication on the <code>AcilisKontrol</code> script was reverse-engineered by <strong>TRNRip</strong>, <strong>Unique_Run2165</strong>, and the <strong>r/lostmediatr</strong> community, making all characters unlocked and the game playable offline again!
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Dil Değiştirme Scripti -->
+    <script>
+        function setLanguage(lang) {
+            document.body.className = 'lang-' + lang;
+            document.documentElement.lang = lang;
+            
+            document.getElementById('btn-tr').classList.remove('active');
+            document.getElementById('btn-en').classList.remove('active');
+            document.getElementById('btn-' + lang).classList.add('active');
+        }
+
+        // Sayfa yüklendiğinde tarayıcı dilini otomatik algıla
+        document.addEventListener('DOMContentLoaded', () => {
+            const userLang = navigator.language || navigator.userLanguage;
+            if (userLang.toLowerCase().includes('tr')) {
+                setLanguage('tr');
+            } else {
+                setLanguage('en');
+            }
+        });
+    </script>
+</body>
+</html>
